@@ -1,30 +1,20 @@
-<!doctype html>
-<html lang="uz">
+<!DOCTYPE html>
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ovsinlar Bakery and Cake</title>
-    
-    <!-- GitHub Pages da sahifalar yo'qolib qolmasligi uchun yo'naltiruvchi skript -->
+    <meta charset="utf-8">
+    <title>Ovsinlar Bakery</title>
     <script type="text/javascript">
-      (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
-          );
-        }
-      }(window.location))
+      var segmentCount = 0;
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?p=/' +
+        l.pathname.slice(1).split('/').slice(segmentCount).join('/') +
+        (l.search ? '&q=' + l.search.slice(1) : '') +
+        l.hash
+      );
     </script>
-
-    <!-- Tailwind CSS CDN - dizayn va stillar to'g'ri ishlashi uchun -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script type="module" crossorigin src="/assets/index-Bc9ISh0z.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C6G_3qQV.css">
   </head>
-  <body class="bg-stone-50 text-stone-800 antialiased">
-    <div id="root"></div>
+  <body>
   </body>
 </html>
