@@ -67,7 +67,6 @@ export default function App() {
   const [loginPassword, setLoginPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
 
-  // Mahsulot formasi (image endi fayldan o'qiladi)
   const [productForm, setProductForm] = useState({ name: '', price: '', category: '', image: '', desc: '' });
   const [editingProductId, setEditingProductId] = useState(null);
 
@@ -83,13 +82,21 @@ export default function App() {
 
   useEffect(() => {
     const checkRoute = () => {
-      if (window.location.pathname === '/admin') {
+      if (
+        window.location.pathname === '/admin' ||
+        window.location.hash === '#admin' ||
+        window.location.search.includes('admin')
+      ) {
         setViewMode('admin-login');
       }
     };
     checkRoute();
     window.addEventListener('popstate', checkRoute);
-    return () => window.removeEventListener('popstate', checkRoute);
+    window.addEventListener('hashchange', checkRoute);
+    return () => {
+      window.removeEventListener('popstate', checkRoute);
+      window.removeEventListener('hashchange', checkRoute);
+    };
   }, []);
 
   useEffect(() => {
@@ -131,10 +138,10 @@ export default function App() {
     const unsubSettings = onValue(settingsRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        const merged = { 
-          ...DEFAULT_SETTINGS, 
-          ...data, 
-          adminPassword: data.adminPassword ? data.adminPassword : "ovsinlar150" 
+        const merged = {
+          ...DEFAULT_SETTINGS,
+          ...data,
+          adminPassword: data.adminPassword ? data.adminPassword : "ovsinlar150"
         };
         setSettings(merged);
         setSettingsForm(merged);
@@ -151,7 +158,6 @@ export default function App() {
     };
   }, []);
 
-  // Galereyadan rasmni tanlab Base64 formatga o'tkazish
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -316,6 +322,7 @@ export default function App() {
 
   const exitAdminToSite = () => {
     window.history.pushState({}, '', '/');
+    window.location.hash = '';
     setViewMode('client');
   };
 
