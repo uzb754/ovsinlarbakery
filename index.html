@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <title>Ovsinlar Bakery</title>
     <script type="text/javascript">
-      var segmentCount = 0;
+      // GitHub Pages SPA 404 trick
+      var pathSegmentsToKeep = 0;
       var l = window.location;
       l.replace(
         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?p=/' +
-        l.pathname.slice(1).split('/').slice(segmentCount).join('/') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?p=/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/') +
         (l.search ? '&q=' + l.search.slice(1) : '') +
         l.hash
       );
